@@ -1,0 +1,552 @@
+{
+  "profile": {
+    "id": "profile-main",
+    "full_name": "Marawan Alaa",
+    "brand_name": "Beyond the Code",
+    "title": "Full-Stack Web Developer",
+    "hero_tagline": "Engineering clarity across backend systems and expressive interfaces.",
+    "hero_intro": "Building structured, maintainable web applications with a primary focus on C# and the .NET ecosystem — shaped by curiosity for thoughtful design and clean architecture.",
+    "availability_status": "Open to learning opportunities & collaborations",
+    "availability_active": true,
+    "location": "Minia, Egypt",
+    "email": "marawan@example.com",
+    "main_interest": "C# / .NET Development",
+    "avatar_url": "/images/hero-sculpture.jpg",
+    "about_headline": "A developer who treats software architecture and visual craft as one discipline.",
+    "about_intro": "I am Marawan Alaa, a Full-Stack Web Developer studying at the Faculty of Computers and Information, Minia University, Egypt. My main technical focus is C# and .NET development, where I enjoy turning real-world workflows into reliable, well-structured software.",
+    "about_academic": "Currently pursuing my studies at the Faculty of Computers and Information, Minia University, Egypt. [Editable: add your current academic year, graduation timeline, or notable coursework from the admin dashboard.]",
+    "about_philosophy": "Good code stays readable long after it is written. Good design stays calm long after trends fade. I care deeply about clear boundaries, predictable state, honest UX, and building things that actually solve a problem instead of adding noise.",
+    "about_approach": "Start with the domain and data model, design interfaces around real user flows, iterate with feedback, and refine performance and edge cases until the experience feels effortless.",
+    "beyond_headline": "Software is shaped by everything we notice outside the editor.",
+    "beyond_items": [
+      {
+        "id": "beyond-1",
+        "index_label": "01",
+        "title": "Systems & Architecture",
+        "description": "Exploring how well-structured software mirrors real-world clarity — from database normalization to maintainable modular boundaries. [Editable from Admin]"
+      },
+      {
+        "id": "beyond-2",
+        "index_label": "02",
+        "title": "Visual Craft & Typography",
+        "description": "Studying minimal editorial layouts, spacing rhythm, and how restrained motion can make digital tools feel intentional and calm. [Editable from Admin]"
+      },
+      {
+        "id": "beyond-3",
+        "index_label": "03",
+        "title": "Continuous Learning",
+        "description": "Documenting concepts, refining fundamentals in C# / .NET and computer science, and turning new ideas into practical experiments. [Editable from Admin]"
+      }
+    ],
+    "updated_at": "2026-12-23T19:47:22.667Z"
+  },
+  "skill_categories": [
+    {
+      "id": "cat-lang",
+      "name": "Programming Languages",
+      "slug": "programming-languages",
+      "description": "Core languages used for backend logic, web interfaces, and coursework.",
+      "display_order": 1,
+      "created_at": "2026-12-23T19:47:22.667Z",
+      "updated_at": "2026-12-23T19:47:22.667Z"
+    },
+    {
+      "id": "cat-frontend",
+      "name": "Frontend Development",
+      "slug": "frontend-development",
+      "description": "Semantic markup, responsive layouts, and modern interactive web UI.",
+      "display_order": 2,
+      "created_at": "2026-12-23T19:47:22.667Z",
+      "updated_at": "2026-12-23T19:47:22.667Z"
+    },
+    {
+      "id": "cat-backend",
+      "name": "Backend Development",
+      "slug": "backend-development",
+      "description": "Server-side application architecture with emphasis on the .NET ecosystem.",
+      "display_order": 3,
+      "created_at": "2026-12-23T19:47:22.667Z",
+      "updated_at": "2026-12-23T19:47:22.667Z"
+    },
+    {
+      "id": "cat-db",
+      "name": "Databases",
+      "slug": "databases",
+      "description": "Relational schema design, querying, and data persistence.",
+      "display_order": 4,
+      "created_at": "2026-12-23T19:47:22.667Z",
+      "updated_at": "2026-12-23T19:47:22.667Z"
+    },
+    {
+      "id": "cat-tools",
+      "name": "Tools and Technologies",
+      "slug": "tools-and-technologies",
+      "description": "Daily development environment, version control, and workflow tools.",
+      "display_order": 5,
+      "created_at": "2026-12-23T19:47:22.667Z",
+      "updated_at": "2026-12-23T19:47:22.667Z"
+    },
+    {
+      "id": "cat-other",
+      "name": "Other Technical Skills",
+      "slug": "other-technical-skills",
+      "description": "Foundational software engineering and problem-solving disciplines.",
+      "display_order": 6,
+      "created_at": "2026-12-23T19:47:22.667Z",
+      "updated_at": "2026-12-23T19:47:22.667Z"
+    }
+  ],
+  "skills": [
+    {
+      "id": "sk-1",
+      "category_id": "cat-lang",
+      "name": "C#",
+      "note": "Primary focus",
+      "is_primary": true,
+      "display_order": 1,
+      "created_at": "2026-12-23T19:47:22.667Z",
+      "updated_at": "2026-12-23T19:47:22.667Z"
+    },
+    {
+      "id": "sk-2",
+      "category_id": "cat-lang",
+      "name": "SQL",
+      "note": "Relational queries",
+      "is_primary": true,
+      "display_order": 2,
+      "created_at": "2026-12-23T19:47:22.667Z",
+      "updated_at": "2026-12-23T19:47:22.667Z"
+    },
+    {
+      "id": "sk-3",
+      "category_id": "cat-lang",
+      "name": "JavaScript / TypeScript",
+      "note": "Web scripting",
+      "is_primary": false,
+      "display_order": 3,
+      "created_at": "2026-12-23T19:47:22.667Z",
+      "updated_at": "2026-12-23T19:47:22.667Z"
+    },
+    {
+      "id": "sk-4",
+      "category_id": "cat-lang",
+      "name": "C++",
+      "note": "CS foundations",
+      "is_primary": false,
+      "display_order": 4,
+      "created_at": "2026-12-23T19:47:22.667Z",
+      "updated_at": "2026-12-23T19:47:22.667Z"
+    },
+    {
+      "id": "sk-5",
+      "category_id": "cat-frontend",
+      "name": "HTML5 & Semantic Markup",
+      "note": "Accessibility first",
+      "is_primary": true,
+      "display_order": 1,
+      "created_at": "2026-12-23T19:47:22.667Z",
+      "updated_at": "2026-12-23T19:47:22.667Z"
+    },
+    {
+      "id": "sk-6",
+      "category_id": "cat-frontend",
+      "name": "CSS3 & Responsive Design",
+      "note": "Modern layouts",
+      "is_primary": true,
+      "display_order": 2,
+      "created_at": "2026-12-23T19:47:22.667Z",
+      "updated_at": "2026-12-23T19:47:22.667Z"
+    },
+    {
+      "id": "sk-7",
+      "category_id": "cat-frontend",
+      "name": "React / Next.js",
+      "note": "Component UI",
+      "is_primary": false,
+      "display_order": 3,
+      "created_at": "2026-12-23T19:47:22.667Z",
+      "updated_at": "2026-12-23T19:47:22.667Z"
+    },
+    {
+      "id": "sk-8",
+      "category_id": "cat-frontend",
+      "name": "Tailwind CSS",
+      "note": "Design systems",
+      "is_primary": false,
+      "display_order": 4,
+      "created_at": "2026-12-23T19:47:22.667Z",
+      "updated_at": "2026-12-23T19:47:22.667Z"
+    },
+    {
+      "id": "sk-9",
+      "category_id": "cat-backend",
+      "name": "ASP.NET Core MVC",
+      "note": "Primary focus",
+      "is_primary": true,
+      "display_order": 1,
+      "created_at": "2026-12-23T19:47:22.667Z",
+      "updated_at": "2026-12-23T19:47:22.667Z"
+    },
+    {
+      "id": "sk-10",
+      "category_id": "cat-backend",
+      "name": ".NET Platform",
+      "note": "Core ecosystem",
+      "is_primary": true,
+      "display_order": 2,
+      "created_at": "2026-12-23T19:47:22.667Z",
+      "updated_at": "2026-12-23T19:47:22.667Z"
+    },
+    {
+      "id": "sk-11",
+      "category_id": "cat-backend",
+      "name": "RESTful Web APIs",
+      "note": "API design",
+      "is_primary": false,
+      "display_order": 3,
+      "created_at": "2026-12-23T19:47:22.667Z",
+      "updated_at": "2026-12-23T19:47:22.667Z"
+    },
+    {
+      "id": "sk-12",
+      "category_id": "cat-backend",
+      "name": "Entity Framework Core",
+      "note": "ORM & migrations",
+      "is_primary": false,
+      "display_order": 4,
+      "created_at": "2026-12-23T19:47:22.667Z",
+      "updated_at": "2026-12-23T19:47:22.667Z"
+    },
+    {
+      "id": "sk-13",
+      "category_id": "cat-db",
+      "name": "SQL Server",
+      "note": "Primary RDBMS",
+      "is_primary": true,
+      "display_order": 1,
+      "created_at": "2026-12-23T19:47:22.667Z",
+      "updated_at": "2026-12-23T19:47:22.667Z"
+    },
+    {
+      "id": "sk-14",
+      "category_id": "cat-db",
+      "name": "PostgreSQL",
+      "note": "Relational DB",
+      "is_primary": false,
+      "display_order": 2,
+      "created_at": "2026-12-23T19:47:22.667Z",
+      "updated_at": "2026-12-23T19:47:22.667Z"
+    },
+    {
+      "id": "sk-15",
+      "category_id": "cat-db",
+      "name": "Database Normalization",
+      "note": "Schema modeling",
+      "is_primary": false,
+      "display_order": 3,
+      "created_at": "2026-12-23T19:47:22.667Z",
+      "updated_at": "2026-12-23T19:47:22.667Z"
+    },
+    {
+      "id": "sk-16",
+      "category_id": "cat-tools",
+      "name": "Git & GitHub",
+      "note": "Version control",
+      "is_primary": true,
+      "display_order": 1,
+      "created_at": "2026-12-23T19:47:22.667Z",
+      "updated_at": "2026-12-23T19:47:22.667Z"
+    },
+    {
+      "id": "sk-17",
+      "category_id": "cat-tools",
+      "name": "Visual Studio",
+      "note": ".NET IDE",
+      "is_primary": true,
+      "display_order": 2,
+      "created_at": "2026-12-23T19:47:22.667Z",
+      "updated_at": "2026-12-23T19:47:22.667Z"
+    },
+    {
+      "id": "sk-18",
+      "category_id": "cat-tools",
+      "name": "VS Code",
+      "note": "Web editor",
+      "is_primary": false,
+      "display_order": 3,
+      "created_at": "2026-12-23T19:47:22.667Z",
+      "updated_at": "2026-12-23T19:47:22.667Z"
+    },
+    {
+      "id": "sk-19",
+      "category_id": "cat-tools",
+      "name": "Postman",
+      "note": "API testing",
+      "is_primary": false,
+      "display_order": 4,
+      "created_at": "2026-12-23T19:47:22.667Z",
+      "updated_at": "2026-12-23T19:47:22.667Z"
+    },
+    {
+      "id": "sk-20",
+      "category_id": "cat-other",
+      "name": "Object-Oriented Programming",
+      "note": "Core paradigm",
+      "is_primary": true,
+      "display_order": 1,
+      "created_at": "2026-12-23T19:47:22.667Z",
+      "updated_at": "2026-12-23T19:47:22.667Z"
+    },
+    {
+      "id": "sk-21",
+      "category_id": "cat-other",
+      "name": "Data Structures & Algorithms",
+      "note": "Problem solving",
+      "is_primary": false,
+      "display_order": 2,
+      "created_at": "2026-12-23T19:47:22.667Z",
+      "updated_at": "2026-12-23T19:47:22.667Z"
+    },
+    {
+      "id": "sk-22",
+      "category_id": "cat-other",
+      "name": "Clean Architecture Concepts",
+      "note": "Maintainability",
+      "is_primary": false,
+      "display_order": 3,
+      "created_at": "2026-12-23T19:47:22.667Z",
+      "updated_at": "2026-12-23T19:47:22.667Z"
+    },
+    {
+      "id": "sk-23",
+      "category_id": "cat-other",
+      "name": "Authentication & Security Basics",
+      "note": "Validation & access",
+      "is_primary": false,
+      "display_order": 4,
+      "created_at": "2026-12-23T19:47:22.667Z",
+      "updated_at": "2026-12-23T19:47:22.667Z"
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj-clinic",
+      "slug": "clinic-booking-system",
+      "title": "Clinic Booking System",
+      "subtitle": "ASP.NET Core MVC Web Application",
+      "summary": "A structured appointment management application built around ASP.NET Core MVC, designed to organize doctor schedules, patient bookings, and clinic workflows.",
+      "overview": "Editable project entry: Clinic Booking System focuses on streamlining appointment scheduling between patients and clinics using the ASP.NET Core MVC architecture. Update this overview from the Admin Dashboard with exact milestones, screenshots, and repository links.",
+      "problem": "Manual appointment booking often leads to scheduling conflicts, missed follow-ups, and disorganized patient records. [Editable placeholder — customize with the exact problem statement for your build.]",
+      "solution": "Organize appointments, specialties, doctors, and scheduling rules inside a clear relational model backed by ASP.NET Core MVC controllers, server-side validation, and structured views. [Editable placeholder.]",
+      "features": [
+        "Structured appointment booking flow (Editable)",
+        "Doctor and specialty directory organization (Editable)",
+        "Relational database modeling with server-side validation (Editable)",
+        "Clean MVC separation between models, views, and controllers"
+      ],
+      "technologies": [
+        "C#",
+        "ASP.NET Core MVC",
+        "Entity Framework Core",
+        "SQL Server"
+      ],
+      "category": "ASP.NET Core MVC",
+      "main_image_url": "/images/clinic-booking.jpg",
+      "github_url": "",
+      "live_demo_url": "",
+      "is_featured": true,
+      "publication_status": "published",
+      "project_date": "Draft Entry — Editable",
+      "display_order": 1,
+      "created_at": "2026-12-23T19:47:22.667Z",
+      "updated_at": "2026-12-23T19:47:22.667Z"
+    },
+    {
+      "id": "proj-shf",
+      "slug": "student-housing-finder",
+      "title": "Student Housing Finder (SHF)",
+      "subtitle": "Student Housing Platform Concept",
+      "summary": "A concept platform exploring how university students can discover, compare, and evaluate nearby housing options with clearer filters and transparent details.",
+      "overview": "Editable project entry: Student Housing Finder (SHF) is a student housing platform concept aimed at making accommodation discovery less fragmented for university students. Refine its status, features, and links anytime from /admin.",
+      "problem": "Students moving for university often rely on scattered social posts without consistent pricing, location, or amenity details. [Editable placeholder.]",
+      "solution": "Design a centralized catalog with structured listings, clear neighborhood context, and comparison-friendly layouts tailored to student needs. [Editable placeholder.]",
+      "features": [
+        "Centralized housing listing concept (Editable)",
+        "Structured search and filtering criteria (Editable)",
+        "Clear property detail cards and contact flow (Editable)"
+      ],
+      "technologies": [
+        "Full-Stack Web",
+        "UI/UX Architecture",
+        "Relational Data Model"
+      ],
+      "category": "Platform Concept",
+      "main_image_url": "/images/student-housing.jpg",
+      "github_url": "",
+      "live_demo_url": "",
+      "is_featured": true,
+      "publication_status": "published",
+      "project_date": "Concept — Editable",
+      "display_order": 2,
+      "created_at": "2026-12-23T19:47:22.667Z",
+      "updated_at": "2026-12-23T19:47:22.667Z"
+    },
+    {
+      "id": "proj-noor",
+      "slug": "noor-al-eslam",
+      "title": "Noor Al-Eslam",
+      "subtitle": "Islamic Web Application",
+      "summary": "An Islamic web application concept focused on calm reading ergonomics, clean typography, and accessible everyday utility across desktop and mobile.",
+      "overview": "Editable project entry: Noor Al-Eslam is an Islamic web application designed with serenity and clarity in mind. You can update exact features, tech stack, repository URL, and live preview from the Admin Dashboard.",
+      "problem": "Many content-rich web apps overwhelm users with visual clutter that distracts from reading and daily reflection. [Editable placeholder.]",
+      "solution": "Prioritize restrained visual hierarchy, generous spacing, and fast loading so essential content remains effortless to navigate on any device. [Editable placeholder.]",
+      "features": [
+        "Calm, distraction-free reading layout (Editable)",
+        "Mobile-first responsive design (Editable)",
+        "Accessible typography and high-contrast modes (Editable)"
+      ],
+      "technologies": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Web Application"
+      ],
+      "category": "Web Application",
+      "main_image_url": "/images/noor-aleslam.jpg",
+      "github_url": "",
+      "live_demo_url": "",
+      "is_featured": true,
+      "publication_status": "published",
+      "project_date": "Draft Entry — Editable",
+      "display_order": 3,
+      "created_at": "2026-12-23T19:47:22.667Z",
+      "updated_at": "2026-12-23T19:47:22.667Z"
+    },
+    {
+      "id": "proj-bookshop",
+      "slug": "bookshop",
+      "title": "BookShop",
+      "subtitle": "Online Book Catalog",
+      "summary": "An online book catalog exploring clean merchandising, structured categorization, and editorial book presentation.",
+      "overview": "Editable project entry: BookShop is an online book catalog crafted to present titles, categories, and details cleanly. Replace placeholder notes with your exact implementation stack and links via /admin.",
+      "problem": "Browsing large catalogs feels tedious when categorization, search, and book metadata lack clear hierarchy. [Editable placeholder.]",
+      "solution": "Pair a structured catalog schema with an editorial browsing experience that highlights titles without noisy distractions. [Editable placeholder.]",
+      "features": [
+        "Categorized online book catalog (Editable)",
+        "Detailed book presentation view (Editable)",
+        "Filterable and searchable browsing flow (Editable)"
+      ],
+      "technologies": [
+        "C#",
+        ".NET",
+        "SQL",
+        "Web Frontend"
+      ],
+      "category": "Catalog Web App",
+      "main_image_url": "/images/bookshop.jpg",
+      "github_url": "",
+      "live_demo_url": "",
+      "is_featured": false,
+      "publication_status": "published",
+      "project_date": "Draft Entry — Editable",
+      "display_order": 4,
+      "created_at": "2026-12-23T19:47:22.667Z",
+      "updated_at": "2026-12-23T19:47:22.667Z"
+    },
+    {
+      "id": "proj-devos",
+      "slug": "devos",
+      "title": "DevOS",
+      "subtitle": "Personal Productivity Platform",
+      "summary": "A personal productivity platform concept designed to unify tasks, learning goals, and developer notes inside one focused workspace.",
+      "overview": "Editable project entry: DevOS is a personal productivity platform concept tailored for developers managing projects, study notes, and goals. Toggle publication status or add gallery images in /admin.",
+      "problem": "Developer notes, task lists, and learning resources often live fragmented across too many disconnected tools. [Editable placeholder.]",
+      "solution": "Design a minimal, modular workspace centered on fast capture, structured organization, and low visual friction. [Editable placeholder.]",
+      "features": [
+        "Unified workspace concept for tasks and notes (Editable)",
+        "Minimal keyboard-friendly interaction model (Editable)",
+        "Modular architecture ready for future expansion (Editable)"
+      ],
+      "technologies": [
+        "TypeScript",
+        "Next.js",
+        "PostgreSQL",
+        "System Design"
+      ],
+      "category": "Productivity Platform",
+      "main_image_url": "/images/devos.jpg",
+      "github_url": "",
+      "live_demo_url": "",
+      "is_featured": true,
+      "publication_status": "published",
+      "project_date": "Concept — Editable",
+      "display_order": 5,
+      "created_at": "2026-12-23T19:47:22.667Z",
+      "updated_at": "2026-12-23T19:47:22.667Z"
+    }
+  ],
+  "project_images": [],
+  "education": [
+    {
+      "id": "edu-minia",
+      "institution": "Minia University, Egypt",
+      "degree": "Bachelor's Degree — Faculty of Computers and Information",
+      "field_of_study": "Computer Science & Information Technology",
+      "location": "Minia, Egypt",
+      "start_date": "Editable Start Year",
+      "end_date": "Present",
+      "is_current": true,
+      "description": "Studying at the Faculty of Computers and Information, Minia University. [Editable from Admin: add graduation timeline, department specialization, or relevant coursework.]",
+      "display_order": 1,
+      "created_at": "2026-12-23T19:47:22.667Z",
+      "updated_at": "2026-12-23T19:47:22.667Z"
+    }
+  ],
+  "experience": [],
+  "certificates": [],
+  "social_links": [
+    {
+      "id": "soc-github",
+      "platform": "github",
+      "label": "GitHub",
+      "url": "https://github.com/Marawanalaa18",
+      "display_order": 1,
+      "is_visible": true,
+      "created_at": "2026-12-23T19:47:22.667Z",
+      "updated_at": "2026-12-23T19:47:22.667Z"
+    },
+    {
+      "id": "soc-linkedin",
+      "platform": "linkedin",
+      "label": "LinkedIn",
+      "url": "https://linkedin.com/in/marawan-alaa-boriam",
+      "display_order": 2,
+      "is_visible": true,
+      "created_at": "2026-12-23T19:47:22.667Z",
+      "updated_at": "2026-12-23T19:47:22.667Z"
+    }
+  ],
+  "contact_messages": [],
+  "site_settings": {
+    "id": "settings-main",
+    "site_title": "Beyond the Code — Marawan Alaa",
+    "site_description": "Full-Stack Web Developer focused on C# / .NET development and modern web architecture. Faculty of Computers and Information, Minia University, Egypt.",
+    "seo_keywords": "Marawan Alaa, Beyond the Code, Full-Stack Developer, C#, .NET, ASP.NET Core MVC, Minia University",
+    "primary_cta_label": "Explore My Work",
+    "secondary_cta_label": "Contact Me",
+    "footer_note": "Crafted with restraint, clarity, and modern web standards.",
+    "contact_email": "marawan@example.com",
+    "default_theme": "dark",
+    "show_custom_cursor": true,
+    "updated_at": "2026-12-23T19:47:22.667Z"
+  },
+  "activity_logs": [
+    {
+      "id": "act-init",
+      "action": "initialize",
+      "entity": "system",
+      "summary": "Initial editable portfolio seed created for Marawan Alaa.",
+      "created_at": "2026-12-23T19:47:22.667Z"
+    }
+  ]
+}
