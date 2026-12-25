@@ -131,7 +131,7 @@ export function HeroSection({ profile, settings }: HeroSectionProps) {
     <section
       ref={sectionRef}
       id="hero"
-      className="relative flex min-h-[100svh] flex-col justify-between overflow-x-clip bg-[var(--bg-primary)] pt-20 pb-8 md:pt-24 md:pb-10"
+      className="relative flex min-h-[100svh] flex-col justify-between overflow-x-clip bg-[var(--bg-primary)] pt-[72px] pb-5 md:pt-[84px] md:pb-6"
     >
       {/* Subtle architectural crosshair background grid */}
       <div
@@ -146,8 +146,8 @@ export function HeroSection({ profile, settings }: HeroSectionProps) {
         </div>
       </div>
 
-      {/* Atmospheric right-side sculptural monolith */}
-      <div className="hero-sculpture-frame pointer-events-none absolute right-0 top-16 z-0 hidden h-[78svh] w-[42vw] max-w-[600px] overflow-hidden opacity-70 lg:block xl:w-[38vw]">
+      {/* Atmospheric right-side sculptural monolith (positioned below top status bar for crisp contrast in both themes) */}
+      <div className="hero-sculpture-frame pointer-events-none absolute right-0 top-[116px] z-0 hidden h-[68svh] w-[42vw] max-w-[600px] overflow-hidden opacity-75 lg:block xl:w-[38vw]">
         <div ref={sculptureRef} className="relative h-[112%] w-full -top-[6%]">
           <Image
             src={profile.avatar_url || "/images/hero-sculpture.jpg"}
@@ -163,14 +163,18 @@ export function HeroSection({ profile, settings }: HeroSectionProps) {
           aria-hidden="true"
         />
         <div
-          className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[var(--bg-primary)] to-transparent"
+          className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[var(--bg-primary)] to-transparent"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[var(--bg-primary)] to-transparent"
           aria-hidden="true"
         />
       </div>
 
       {/* Top Editorial Status Bar */}
       <div className="relative z-10 mx-auto w-full max-w-[1600px] px-5 md:px-10 lg:px-14">
-        <div className="hero-meta-reveal flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4 text-[10px] font-medium uppercase tracking-[0.2em] text-[var(--text-muted)]">
+        <div className="hero-meta-reveal flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3 text-[10px] font-medium uppercase tracking-[0.2em] text-[var(--text-muted)]">
           <div className="flex items-center gap-2.5 text-[var(--text-secondary)]">
             <span
               className={`h-1.5 w-1.5 rounded-full ${
@@ -181,7 +185,7 @@ export function HeroSection({ profile, settings }: HeroSectionProps) {
             />
             <span>{profile.availability_status}</span>
           </div>
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-5 text-[var(--text-secondary)]">
             <span className="hidden sm:inline">28.1099° N, 30.7503° E</span>
             <LiveEgyptClock />
           </div>
@@ -191,7 +195,7 @@ export function HeroSection({ profile, settings }: HeroSectionProps) {
       {/* Center Monumental Typography */}
       <div
         ref={headlineRef}
-        className="relative z-10 mx-auto my-auto w-full max-w-[1600px] px-5 py-8 md:px-10 lg:px-14"
+        className="relative z-10 mx-auto my-auto w-full max-w-[1600px] px-5 py-4 md:px-10 md:py-5 lg:px-14"
       >
         <p className="hero-meta-reveal font-display mb-4 text-[11px] font-semibold uppercase tracking-[0.26em] text-[var(--accent-ink)] md:text-xs">
           + {profile.title} — {profile.main_interest}
