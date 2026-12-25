@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import React, { useMemo, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Plus, Minus } from "lucide-react";
 import type { SkillCategory, Skill } from "@/lib/types";
 
 interface SkillsSectionProps {
@@ -10,108 +10,175 @@ interface SkillsSectionProps {
 }
 
 export function SkillsSection({ categories }: SkillsSectionProps) {
-  const ref = useRef<HTMLElement>(null);
+  const [activeId, setActiveId] = useState<string>(categories[0]?.id || "");
 
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    gsap.registerPlugin(ScrollTrigger);
-    const ctx = gsap.context(() => {
-      gsap.from(".skill-row", {
-        y: 22,
-        opacity: 0,
-        duration: 0.7,
-        stagger: 0.08,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: ref.current,
-          start: "top 80%",
-          once: true,
-        },
-      });
-    }, ref);
-    return () => ctx.revert();
-  }, []);
+  const allSkills = useMemo(
+    () => categories.flatMap((c) => c.skills),
+    [categories]
+  );
+
+  const primaryStrip = useMemo(() => {
+    const list = allSkills.filter((s) => s.is_primary);
+    const base = list.length > 0 ? list : allSkills;
+    return [...base, ...base, ...base];
+  }, [allSkills]);
+
+  const secondaryStrip = useMemo(() => {
+    const list = allSkills.filter((s) => !s.is_primary);
+    const base = list.length > 0 ? list : allSkills;
+    return [...base, ...base, ...base];
+  }, [allSkills]);
 
   return (
     <section
-      ref={ref}
       id="skills"
-      className="hairline-t bg-[var(--bg-secondary)] py-24 md:py-32"
+      className="hairline-t relative overflow-x-clip bg-[var(--bg-secondary)] py-28 md:py-36"
     >
-      <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-3">
-            <p className="font-display text-xs uppercase tracking-[0.18em] text-[var(--accent-ink)]">
-              02 / Capabilities
+      {/* Header */}
+      <div className="mx-auto max-w-[1600px] px-5 md:px-10 lg:px-14">
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div>
+            <p className="font-display text-xs font-semibold uppercase tracking-[0.22em] text-[var(--accent-ink)]">
+              02 / Ecosystem
             </p>
+            <h2 className="font-display mt-3 text-[clamp(2.4rem,5.5vw,5rem)] font-medium uppercase leading-[0.95] tracking-[-0.04em] text-[var(--text-primary)]">
+              Technical <span className="text-stroke">Stack</span>
+            </h2>
           </div>
-          <div className="lg:col-span-9">
-            <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-              <h2 className="font-display text-[clamp(2rem,4vw,3.25rem)] font-medium leading-[1.08] tracking-[-0.03em] text-[var(--text-primary)]">
-                Technical Index
-              </h2>
-              <p className="max-w-sm text-xs leading-relaxed text-[var(--text-secondary)]">
-                Organized by discipline without artificial proficiency percentages. Primary focus in C# and .NET.
-              </p>
-            </div>
+          <p className="max-w-sm text-xs leading-relaxed text-[var(--text-secondary)]">
+            A curated technical index organized by discipline — zero artificial percentage bars. Hover or select any row to inspect tools and focus areas.
+          </p>
+        </div>
+      </div>
 
-            <div className="mt-14 divide-y divide-[var(--border-subtle)] border-t border-b border-[var(--border-subtle)]">
-              {categories.map((cat, idx) => (
-                <div
-                  key={cat.id}
-                  className="skill-row grid grid-cols-1 gap-6 py-8 md:grid-cols-12 md:gap-8"
+      {/* Dual Opposite-Direction Kinetic Typography Strips */}
+      {allSkills.length > 0 ? (
+        <div className="marquee-wrap hairline-t hairline-b mt-14 space-y-2 py-6">
+          <div className="animate-marquee flex items-center gap-10 whitespace-nowrap">
+            {primaryStrip.map((skill, idx) => (
+              <span
+                key={`p-${skill.id}-${idx}`}
+                className="inline-flex items-center gap-10 font-display text-[clamp(1.8rem,4vw,3.4rem)] font-medium uppercase tracking-[-0.03em] text-[var(--text-primary)]"
+              >
+                <span>{skill.name}</span>
+                <span className="h-2.5 w-2.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+              </span>
+            ))}
+          </div>
+          <div className="animate-marquee-reverse flex items-center gap-10 whitespace-nowrap">
+            {secondaryStrip.map((skill, idx) => (
+              <span
+                key={`s-${skill.id}-${idx}`}
+                className="inline-flex items-center gap-10 font-display text-[clamp(1.6rem,3.6vw,3rem)] font-medium uppercase tracking-[-0.03em] text-stroke"
+              >
+                <span>{skill.name}</span>
+                <span className="text-xs text-[var(--accent-ink)]" style={{ WebkitTextStroke: "0px" }}>
+                  +
+                </span>
+              </span>
+            ))}
+          </div>
+        </div>
+      ) : null}
+
+      {/* Interactive Discipline Accordion Index */}
+      <div className="mx-auto mt-16 max-w-[1600px] px-5 md:px-10 lg:px-14">
+        <div className="divide-y divide-[var(--border-subtle)] border-t border-b border-[var(--border-subtle)]">
+          {categories.map((cat, idx) => {
+            const isOpen = activeId === cat.id;
+            return (
+              <div key={cat.id} className="group">
+                <button
+                  type="button"
+                  onClick={() => setActiveId(isOpen ? "" : cat.id)}
+                  onMouseEnter={() => setActiveId(cat.id)}
+                  aria-expanded={isOpen}
+                  className="grid w-full grid-cols-12 items-center gap-4 py-7 text-left transition-colors md:py-9"
                 >
-                  <div className="md:col-span-4">
-                    <div className="flex items-baseline gap-3">
-                      <span className="font-display text-xs text-[var(--text-muted)]">
-                        0{idx + 1}
-                      </span>
-                      <h3 className="font-display text-lg font-medium text-[var(--text-primary)]">
-                        {cat.name}
-                      </h3>
-                    </div>
-                    {cat.description ? (
-                      <p className="mt-2 pl-7 text-xs leading-relaxed text-[var(--text-muted)]">
-                        {cat.description}
-                      </p>
-                    ) : null}
-                  </div>
+                  <span
+                    className={`col-span-2 font-display text-xs transition-colors sm:col-span-1 ${
+                      isOpen ? "text-[var(--accent-ink)]" : "text-[var(--text-muted)]"
+                    }`}
+                  >
+                    0{idx + 1}
+                  </span>
 
-                  <div className="flex flex-wrap items-start gap-2.5 md:col-span-8">
-                    {cat.skills.length === 0 ? (
-                      <span className="text-xs italic text-[var(--text-muted)]">
-                        No skills listed yet — add entries via Admin CMS.
-                      </span>
+                  <span
+                    className={`col-span-8 font-display text-[clamp(1.35rem,3vw,2.6rem)] font-medium tracking-[-0.03em] transition-all duration-300 sm:col-span-7 ${
+                      isOpen
+                        ? "translate-x-2 text-[var(--text-primary)]"
+                        : "text-[var(--text-secondary)] group-hover:translate-x-1 group-hover:text-[var(--text-primary)]"
+                    }`}
+                  >
+                    {cat.name}
+                  </span>
+
+                  <span className="hidden font-display text-[11px] uppercase tracking-[0.18em] text-[var(--text-muted)] sm:col-span-3 sm:block sm:text-right">
+                    {cat.skills.length} {cat.skills.length === 1 ? "item" : "items"}
+                  </span>
+
+                  <span className="col-span-2 flex justify-end sm:col-span-1">
+                    {isOpen ? (
+                      <Minus className="h-4 w-4 text-[var(--accent-ink)]" />
                     ) : (
-                      cat.skills.map((skill) => (
-                        <div
-                          key={skill.id}
-                          className={`group inline-flex items-center gap-2 border px-3.5 py-2 text-xs transition-colors ${
-                            skill.is_primary
-                              ? "border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text-primary)]"
-                              : "border-[var(--border-subtle)] bg-transparent text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
-                          }`}
-                        >
-                          {skill.is_primary ? (
-                            <span
-                              className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]"
-                              aria-hidden="true"
-                            />
-                          ) : null}
-                          <span className="font-medium">{skill.name}</span>
-                          {skill.note ? (
-                            <span className="text-[10px] text-[var(--text-muted)]">
-                              · {skill.note}
-                            </span>
-                          ) : null}
-                        </div>
-                      ))
+                      <Plus className="h-4 w-4 text-[var(--text-muted)] group-hover:text-[var(--text-primary)]" />
                     )}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+                  </span>
+                </button>
+
+                <AnimatePresence initial={false}>
+                  {isOpen ? (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <div className="grid grid-cols-1 gap-6 pb-9 pl-0 sm:pl-[8.333%] md:grid-cols-12">
+                        {cat.description ? (
+                          <p className="text-xs leading-relaxed text-[var(--text-muted)] md:col-span-4">
+                            {cat.description}
+                          </p>
+                        ) : null}
+                        <div className="flex flex-wrap gap-2.5 md:col-span-8">
+                          {cat.skills.length === 0 ? (
+                            <span className="text-xs italic text-[var(--text-muted)]">
+                              No skills listed yet — add entries via Admin CMS.
+                            </span>
+                          ) : (
+                            cat.skills.map((skill) => (
+                              <span
+                                key={skill.id}
+                                className={`inline-flex items-center gap-2 border px-4 py-2 text-xs font-medium tracking-[0.04em] transition-colors ${
+                                  skill.is_primary
+                                    ? "border-[var(--accent)] bg-[var(--accent)] text-[#080808]"
+                                    : "border-[var(--border-strong)] bg-[var(--bg-primary)] text-[var(--text-primary)]"
+                                }`}
+                              >
+                                <span>{skill.name}</span>
+                                {skill.note ? (
+                                  <span
+                                    className={`text-[10px] ${
+                                      skill.is_primary
+                                        ? "text-[#080808]/70"
+                                        : "text-[var(--text-muted)]"
+                                    }`}
+                                  >
+                                    · {skill.note}
+                                  </span>
+                                ) : null}
+                              </span>
+                            ))
+                          )}
+                        </div>
+                      </div>
+                    </motion.div>
+                  ) : null}
+                </AnimatePresence>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -15,73 +15,110 @@ export function AboutSection({ profile }: AboutSectionProps) {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     gsap.registerPlugin(ScrollTrigger);
+
     const ctx = gsap.context(() => {
-      gsap.from(".about-reveal", {
-        y: 28,
+      // Progressive word-by-word illumination on scroll
+      gsap.fromTo(
+        ".manifesto-word",
+        { opacity: 0.22 },
+        {
+          opacity: 1,
+          stagger: 0.05,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".manifesto-headline",
+            start: "top 82%",
+            end: "bottom 52%",
+            scrub: true,
+          },
+        }
+      );
+
+      gsap.from(".about-detail-block", {
+        y: 34,
         opacity: 0,
-        duration: 0.8,
-        stagger: 0.1,
-        ease: "power2.out",
+        duration: 0.85,
+        stagger: 0.12,
+        ease: "power3.out",
         scrollTrigger: {
-          trigger: ref.current,
-          start: "top 78%",
+          trigger: ".about-grid-area",
+          start: "top 80%",
           once: true,
         },
       });
     }, ref);
+
     return () => ctx.revert();
   }, []);
+
+  const words = profile.about_headline.split(" ");
 
   return (
     <section
       ref={ref}
       id="about"
-      className="bg-[var(--bg-primary)] py-24 md:py-32"
+      className="hairline-t relative bg-[var(--bg-primary)] py-28 md:py-40"
     >
-      <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
+      <div className="mx-auto max-w-[1600px] px-5 md:px-10 lg:px-14">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-          {/* Section Label */}
+          {/* Sticky Chapter Marker */}
           <div className="lg:col-span-3">
-            <p className="about-reveal font-display text-xs uppercase tracking-[0.18em] text-[var(--accent-ink)]">
-              01 / About
-            </p>
-            <p className="about-reveal mt-3 text-xs uppercase tracking-[0.14em] text-[var(--text-muted)]">
-              {profile.location}
-            </p>
+            <div className="lg:sticky lg:top-28">
+              <p className="font-display text-xs font-semibold uppercase tracking-[0.22em] text-[var(--accent-ink)]">
+                01 / Identity
+              </p>
+              <p className="mt-4 font-display text-6xl font-medium leading-none tracking-[-0.04em] text-stroke md:text-7xl">
+                01
+              </p>
+              <div className="mt-6 h-px w-16 bg-[var(--accent)]" />
+              <p className="mt-4 text-[11px] uppercase tracking-[0.16em] text-[var(--text-muted)]">
+                {profile.location}
+              </p>
+              <p className="mt-1 text-[11px] uppercase tracking-[0.16em] text-[var(--text-muted)]">
+                {profile.main_interest}
+              </p>
+            </div>
           </div>
 
-          {/* Editorial Headline & Columns */}
+          {/* Editorial Manifesto */}
           <div className="lg:col-span-9">
-            <h2 className="about-reveal font-display text-[clamp(2rem,4.5vw,3.75rem)] font-medium leading-[1.06] tracking-[-0.03em] text-[var(--text-primary)]">
-              {profile.about_headline}
+            <h2 className="manifesto-headline font-display text-[clamp(2.1rem,4.9vw,4.5rem)] font-medium leading-[1.06] tracking-[-0.035em] text-[var(--text-primary)]">
+              {words.map((word, idx) => (
+                <span key={idx} className="manifesto-word inline-block mr-[0.26em]">
+                  {word}
+                </span>
+              ))}
             </h2>
 
-            <p className="about-reveal font-editorial mt-8 max-w-3xl text-lg leading-relaxed text-[var(--text-secondary)]">
+            <p className="about-detail-block font-editorial mt-10 max-w-3xl text-lg leading-relaxed text-[var(--text-secondary)] md:text-xl">
               {profile.about_intro}
             </p>
 
-            <div className="hairline-t mt-14 grid grid-cols-1 gap-10 pt-10 md:grid-cols-3">
-              <div className="about-reveal">
-                <p className="font-display text-xs uppercase tracking-[0.16em] text-[var(--text-primary)]">
-                  Academic Foundation
-                </p>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+            {/* Asymmetric Brutalist Ledger */}
+            <div className="about-grid-area mt-16 divide-y divide-[var(--border-subtle)] border-t border-b border-[var(--border-subtle)]">
+              <div className="about-detail-block grid grid-cols-1 gap-4 py-8 md:grid-cols-12">
+                <div className="font-display text-[11px] uppercase tracking-[0.2em] text-[var(--accent-ink)] md:col-span-4">
+                  A / Academic Foundation
+                </div>
+                <p className="text-sm leading-relaxed text-[var(--text-secondary)] md:col-span-8 md:text-base">
                   {profile.about_academic}
                 </p>
               </div>
-              <div className="about-reveal">
-                <p className="font-display text-xs uppercase tracking-[0.16em] text-[var(--text-primary)]">
-                  Technical Philosophy
-                </p>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+
+              <div className="about-detail-block grid grid-cols-1 gap-4 py-8 md:grid-cols-12">
+                <div className="font-display text-[11px] uppercase tracking-[0.2em] text-[var(--accent-ink)] md:col-span-4">
+                  B / Technical Philosophy
+                </div>
+                <p className="text-sm leading-relaxed text-[var(--text-secondary)] md:col-span-8 md:text-base">
                   {profile.about_philosophy}
                 </p>
               </div>
-              <div className="about-reveal">
-                <p className="font-display text-xs uppercase tracking-[0.16em] text-[var(--text-primary)]">
-                  Approach to Building
-                </p>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+
+              <div className="about-detail-block grid grid-cols-1 gap-4 py-8 md:grid-cols-12">
+                <div className="font-display text-[11px] uppercase tracking-[0.2em] text-[var(--accent-ink)] md:col-span-4">
+                  C / Building Approach
+                </div>
+                <p className="text-sm leading-relaxed text-[var(--text-secondary)] md:col-span-8 md:text-base">
                   {profile.about_approach}
                 </p>
               </div>

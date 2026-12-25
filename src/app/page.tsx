@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { getPublicPortfolioBundle } from "@/lib/repository";
+import { CinematicPreloader } from "@/components/ui/cinematic-preloader";
+import { ScrollProgressBar } from "@/components/ui/scroll-progress";
 import { SiteHeader } from "@/components/public/site-header";
 import { HeroSection } from "@/components/public/hero-section";
 import { AboutSection } from "@/components/public/about-section";
@@ -54,6 +56,8 @@ export default async function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <CinematicPreloader />
+      <ScrollProgressBar />
       <SiteHeader brandName={profile.brand_name} />
       <main id="main-content" className="min-h-screen">
         <HeroSection profile={profile} settings={siteSettings} />

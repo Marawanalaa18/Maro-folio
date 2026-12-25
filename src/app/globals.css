@@ -3,48 +3,48 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ──────────────────────────────────────────────────────────
-   Beyond the Code — Design Tokens
-   Obsidian Dark / Editorial Bone Light / Selective Acid Lime
+   BEYOND THE CODE — Digital Brutalism Meets Cinematic Minimalism
+   Obsidian #080808 / Surface #111111 / Bone #F4F1E9 / Acid #C5FF41
    ────────────────────────────────────────────────────────── */
 
 :root {
-  --bg-primary: #F3F0E8;
-  --bg-secondary: #EAE6DC;
+  --bg-primary: #F4F1E9;
+  --bg-secondary: #E8E4DA;
   --bg-elevated: #FAF8F3;
-  --text-primary: #0E0E0E;
-  --text-secondary: #595752;
-  --text-muted: #78746C;
-  --border-subtle: rgba(14, 14, 14, 0.12);
-  --border-strong: rgba(14, 14, 14, 0.24);
-  --accent: #A3DF1A;
-  --accent-text: #0A0A0A;
-  --accent-ink: #4A6900;
-  --surface-inverse: #0A0A0A;
-  --text-inverse: #F3F0E8;
+  --text-primary: #080808;
+  --text-secondary: #56534D;
+  --text-muted: #76726A;
+  --border-subtle: rgba(8, 8, 8, 0.12);
+  --border-strong: rgba(8, 8, 8, 0.28);
+  --accent: #A5E01B;
+  --accent-text: #080808;
+  --accent-ink: #3E5900;
+  --surface-inverse: #080808;
+  --text-inverse: #F4F1E9;
   --danger: #B42318;
   --success: #067647;
   --selection-bg: #C5FF41;
-  --selection-fg: #0A0A0A;
+  --selection-fg: #080808;
 }
 
 .dark {
-  --bg-primary: #0A0A0A;
+  --bg-primary: #080808;
   --bg-secondary: #111111;
-  --bg-elevated: #161616;
-  --text-primary: #F3F0E8;
-  --text-secondary: #929292;
-  --text-muted: #6C6C6C;
-  --border-subtle: rgba(243, 240, 232, 0.1);
-  --border-strong: rgba(243, 240, 232, 0.22);
+  --bg-elevated: #171717;
+  --text-primary: #F4F1E9;
+  --text-secondary: #898989;
+  --text-muted: #666666;
+  --border-subtle: rgba(244, 241, 233, 0.09);
+  --border-strong: rgba(244, 241, 233, 0.24);
   --accent: #C5FF41;
-  --accent-text: #0A0A0A;
+  --accent-text: #080808;
   --accent-ink: #C5FF41;
-  --surface-inverse: #F3F0E8;
-  --text-inverse: #0A0A0A;
+  --surface-inverse: #F4F1E9;
+  --text-inverse: #080808;
   --danger: #F97066;
   --success: #47CD89;
   --selection-bg: #C5FF41;
-  --selection-fg: #0A0A0A;
+  --selection-fg: #080808;
 }
 
 @theme inline {
@@ -73,7 +73,7 @@ body {
   color: var(--text-primary);
   font-family: var(--font-inter), "Inter", system-ui, sans-serif;
   overflow-x: clip;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 ::selection {
@@ -81,17 +81,17 @@ body {
   color: var(--selection-fg);
 }
 
-/* Editorial grain texture overlay (ultra subtle, non-blocking) */
+/* Subtle cinematic film grain */
 .editorial-grain {
   pointer-events: none;
   position: fixed;
   inset: 0;
-  z-index: 50;
-  opacity: 0.025;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  z-index: 60;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
 }
 
-/* Typography helpers */
+/* Font utility helpers */
 .font-display {
   font-family: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
 }
@@ -100,6 +100,7 @@ body {
   font-family: var(--font-manrope), "Manrope", system-ui, sans-serif;
 }
 
+/* Architectural hairline utilities */
 .hairline-t {
   border-top: 1px solid var(--border-subtle);
 }
@@ -112,8 +113,24 @@ body {
   border: 1px solid var(--border-subtle);
 }
 
-/* Subtle horizontal marquee for typography ticker */
-@keyframes slow-marquee {
+/* Outlined display numeral / brutalist stroke type */
+.text-stroke {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--border-strong);
+}
+
+.text-stroke-accent {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--accent);
+}
+
+.text-stroke-light {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(244, 241, 233, 0.38);
+}
+
+/* Kinetic marquee strips */
+@keyframes marquee-left {
   0% {
     transform: translate3d(0, 0, 0);
   }
@@ -122,10 +139,40 @@ body {
   }
 }
 
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: slow-marquee 36s linear infinite;
+  animation: marquee-left 34s linear infinite;
+}
+
+.animate-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 42s linear infinite;
+}
+
+.marquee-wrap:hover .animate-marquee,
+.marquee-wrap:hover .animate-marquee-reverse {
+  animation-play-state: paused;
+}
+
+/* Subtle horizontal scan line in preloader */
+@keyframes pulse-line {
+  0%, 100% { opacity: 0.3; transform: scaleX(0.6); }
+  50% { opacity: 1; transform: scaleX(1); }
+}
+
+.animate-pulse-line {
+  animation: pulse-line 1.6s ease-in-out infinite;
 }
 
 /* Focus accessibility */
@@ -134,10 +181,10 @@ body {
   outline-offset: 3px;
 }
 
-/* Scrollbar styling */
+/* Minimal scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
 }
 ::-webkit-scrollbar-track {
   background: var(--bg-primary);
@@ -145,12 +192,22 @@ body {
 ::-webkit-scrollbar-thumb {
   background: var(--border-strong);
 }
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Subtle mask reveal initial class for GSAP */
+.mask-line {
+  overflow: hidden;
+}
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .animate-marquee {
+  .animate-marquee,
+  .animate-marquee-reverse,
+  .animate-pulse-line {
     animation: none;
   }
   *, *::before, *::after {

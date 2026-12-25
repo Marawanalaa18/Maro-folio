@@ -2,10 +2,11 @@
 
 import React, { useEffect, useRef } from "react";
 import Image from "next/image";
-import { ArrowDownRight, ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowDownRight, ArrowRight } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MagneticButton } from "@/components/ui/magnetic-button";
+import { LiveEgyptClock } from "@/components/ui/live-clock";
 import type { Profile, SiteSettings } from "@/lib/types";
 
 interface HeroSectionProps {
@@ -15,7 +16,8 @@ interface HeroSectionProps {
 
 export function HeroSection({ profile, settings }: HeroSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
-  const mediaRef = useRef<HTMLDivElement>(null);
+  const sculptureRef = useRef<HTMLDivElement>(null);
+  const headlineRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia(
@@ -25,18 +27,55 @@ export function HeroSection({ profile, settings }: HeroSectionProps) {
 
     gsap.registerPlugin(ScrollTrigger);
     const ctx = gsap.context(() => {
-      gsap.from(".hero-reveal", {
-        y: 34,
-        opacity: 0,
-        duration: 0.9,
-        stagger: 0.09,
-        ease: "power3.out",
-        clearProps: "transform",
-      });
+      // Mask-clipped cinematic headline entrance
+      const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
+      tl.from(".hero-line-inner", {
+        yPercent: 112,
+        duration: 1.05,
+        stagger: 0.1,
+        delay: 0.08,
+      })
+        .from(
+          ".hero-meta-reveal",
+          {
+            y: 22,
+            opacity: 0,
+            duration: 0.75,
+            stagger: 0.07,
+          },
+          "-=0.65"
+        )
+        .from(
+          ".hero-sculpture-frame",
+          {
+            clipPath: "inset(14% 0% 0% 0%)",
+            scale: 1.06,
+            opacity: 0,
+            duration: 1.15,
+            ease: "power3.out",
+          },
+          "-=0.85"
+        );
 
-      if (mediaRef.current && sectionRef.current) {
-        gsap.to(mediaRef.current, {
-          yPercent: 10,
+      // Scroll-linked transformation
+      if (headlineRef.current && sectionRef.current) {
+        gsap.to(headlineRef.current, {
+          yPercent: -10,
+          opacity: 0.35,
+          ease: "none",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
+      }
+
+      if (sculptureRef.current && sectionRef.current) {
+        gsap.to(sculptureRef.current, {
+          yPercent: 14,
+          scale: 1.06,
           ease: "none",
           scrollTrigger: {
             trigger: sectionRef.current,
@@ -48,121 +87,181 @@ export function HeroSection({ profile, settings }: HeroSectionProps) {
       }
     }, sectionRef);
 
-    return () => ctx.revert();
+    // Direct DOM mouse parallax (zero React re-renders)
+    const isFine = window.matchMedia("(pointer: fine)").matches;
+    let rafId = 0;
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+
+    const onMove = (e: MouseEvent) => {
+      targetX = (e.clientX / window.innerWidth - 0.5) * 18;
+      targetY = (e.clientY / window.innerHeight - 0.5) * 14;
+    };
+
+    const loop = () => {
+      currentX += (targetX - currentX) * 0.08;
+      currentY += (targetY - currentY) * 0.08;
+      if (sculptureRef.current) {
+        sculptureRef.current.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+      }
+      rafId = requestAnimationFrame(loop);
+    };
+
+    if (isFine) {
+      window.addEventListener("mousemove", onMove, { passive: true });
+      rafId = requestAnimationFrame(loop);
+    }
+
+    return () => {
+      ctx.revert();
+      if (isFine) {
+        window.removeEventListener("mousemove", onMove);
+        cancelAnimationFrame(rafId);
+      }
+    };
   }, []);
 
-  const nameParts = profile.full_name.split(" ");
-  const firstName = nameParts[0] || profile.full_name;
-  const lastName = nameParts.slice(1).join(" ");
+  const nameParts = profile.full_name.trim().split(" ");
+  const firstName = (nameParts[0] || profile.full_name).toUpperCase();
+  const lastName = nameParts.slice(1).join(" ").toUpperCase();
 
   return (
     <section
       ref={sectionRef}
       id="hero"
-      className="relative min-h-[92svh] overflow-x-clip bg-[var(--bg-primary)] pt-20 pb-12 md:pt-24 md:pb-16"
+      className="relative flex min-h-[100svh] flex-col justify-between overflow-x-clip bg-[var(--bg-primary)] pt-20 pb-8 md:pt-24 md:pb-10"
     >
-      <div className="mx-auto flex max-w-[1440px] flex-col justify-between px-6 md:px-10 lg:px-14">
-        {/* Top meta row */}
-        <div className="hero-reveal flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-          <div className="flex items-center gap-3 text-xs uppercase tracking-[0.14em] text-[var(--text-secondary)]">
+      {/* Subtle architectural crosshair background grid */}
+      <div
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+        aria-hidden="true"
+      >
+        <div className="mx-auto flex h-full max-w-[1600px] justify-between px-5 md:px-10 lg:px-14">
+          <div className="h-full w-px bg-[var(--border-subtle)]/50" />
+          <div className="hidden h-full w-px bg-[var(--border-subtle)]/35 md:block" />
+          <div className="hidden h-full w-px bg-[var(--border-subtle)]/35 lg:block" />
+          <div className="h-full w-px bg-[var(--border-subtle)]/50" />
+        </div>
+      </div>
+
+      {/* Atmospheric right-side sculptural monolith */}
+      <div className="hero-sculpture-frame pointer-events-none absolute right-0 top-16 z-0 hidden h-[78svh] w-[42vw] max-w-[600px] overflow-hidden opacity-70 lg:block xl:w-[38vw]">
+        <div ref={sculptureRef} className="relative h-[112%] w-full -top-[6%]">
+          <Image
+            src={profile.avatar_url || "/images/hero-sculpture.jpg"}
+            alt="Sculptural obsidian and titanium monolith representing Beyond the Code"
+            fill
+            priority
+            sizes="(max-width: 1024px) 0vw, 42vw"
+            className="object-cover object-center"
+          />
+        </div>
+        <div
+          className="absolute inset-0 bg-gradient-to-r from-[var(--bg-primary)] via-[var(--bg-primary)]/45 to-transparent"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[var(--bg-primary)] to-transparent"
+          aria-hidden="true"
+        />
+      </div>
+
+      {/* Top Editorial Status Bar */}
+      <div className="relative z-10 mx-auto w-full max-w-[1600px] px-5 md:px-10 lg:px-14">
+        <div className="hero-meta-reveal flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4 text-[10px] font-medium uppercase tracking-[0.2em] text-[var(--text-muted)]">
+          <div className="flex items-center gap-2.5 text-[var(--text-secondary)]">
             <span
-              className={`inline-block h-2 w-2 rounded-full ${
+              className={`h-1.5 w-1.5 rounded-full ${
                 profile.availability_active
                   ? "bg-[var(--accent)]"
                   : "bg-[var(--text-muted)]"
               }`}
-              aria-hidden="true"
             />
             <span>{profile.availability_status}</span>
           </div>
-          <p className="font-display text-xs uppercase tracking-[0.14em] text-[var(--text-muted)]">
-            {profile.main_interest} · {profile.location}
-          </p>
-        </div>
-
-        {/* Main Asymmetric Editorial Grid */}
-        <div className="mt-7 grid grid-cols-1 items-center gap-8 lg:mt-8 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-8">
-            <p className="hero-reveal font-display text-xs font-medium uppercase tracking-[0.2em] text-[var(--accent-ink)]">
-              {profile.title}
-            </p>
-            <h1 className="hero-reveal font-display mt-3.5 text-[clamp(3rem,8vw,7.4rem)] font-medium leading-[0.92] tracking-[-0.045em] text-[var(--text-primary)]">
-              <span className="block">{firstName}</span>
-              {lastName ? (
-                <span className="block text-[var(--text-secondary)]">
-                  {lastName}
-                  <span className="text-[var(--accent)]">.</span>
-                </span>
-              ) : null}
-            </h1>
-
-            <p className="hero-reveal font-editorial mt-6 max-w-2xl text-lg font-normal leading-relaxed text-[var(--text-primary)] md:text-xl md:leading-[1.4]">
-              {profile.hero_tagline}
-            </p>
-            <p className="hero-reveal mt-3 max-w-xl text-sm leading-relaxed text-[var(--text-secondary)] md:text-[15px]">
-              {profile.hero_intro}
-            </p>
-
-            <div className="hero-reveal mt-7 flex flex-wrap items-center gap-4">
-              <MagneticButton href="/#projects" variant="primary">
-                <span>{settings.primary_cta_label}</span>
-                <ArrowDownRight className="h-4 w-4" />
-              </MagneticButton>
-              <MagneticButton href="/#contact" variant="secondary">
-                <span>{settings.secondary_cta_label}</span>
-                <ArrowRight className="h-4 w-4" />
-              </MagneticButton>
-            </div>
-          </div>
-
-          {/* Sculptural visual artifact */}
-          <div className="hero-reveal lg:col-span-4">
-            <div className="relative aspect-[4/4.6] max-h-[470px] w-full overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
-              <div ref={mediaRef} className="relative h-[112%] w-full -top-[6%]">
-                <Image
-                  src={profile.avatar_url || "/images/hero-sculpture.jpg"}
-                  alt="Minimal sculptural obsidian and titanium monolith representing Beyond the Code"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 33vw"
-                  className="object-cover"
-                />
-              </div>
-              <div
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0A0A0A]/80 to-transparent"
-                aria-hidden="true"
-              />
-              <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between text-[10px] font-medium uppercase tracking-[0.16em] text-[#F3F0E8]/80">
-                <span>{profile.brand_name}</span>
-                <span>Minia Univ.</span>
-              </div>
-            </div>
+          <div className="flex items-center gap-5">
+            <span className="hidden sm:inline">28.1099° N, 30.7503° E</span>
+            <LiveEgyptClock />
           </div>
         </div>
       </div>
 
-      {/* Subtle Editorial Marquee Divider */}
-      <div className="hairline-t hairline-b mt-16 overflow-hidden py-3.5 md:mt-24">
-        <div className="animate-marquee flex items-center gap-12 whitespace-nowrap font-display text-xs uppercase tracking-[0.22em] text-[var(--text-muted)]">
-          {[
-            "Full-Stack Development",
-            "C# / .NET Ecosystem",
-            "ASP.NET Core MVC",
-            "System Architecture",
-            "Relational Databases",
-            "Modern Web UI",
-            "Full-Stack Development",
-            "C# / .NET Ecosystem",
-            "ASP.NET Core MVC",
-            "System Architecture",
-            "Relational Databases",
-            "Modern Web UI",
-          ].map((label, i) => (
-            <span key={i} className="inline-flex items-center gap-12">
-              <span>{label}</span>
-              <span className="h-1 w-1 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+      {/* Center Monumental Typography */}
+      <div
+        ref={headlineRef}
+        className="relative z-10 mx-auto my-auto w-full max-w-[1600px] px-5 py-8 md:px-10 lg:px-14"
+      >
+        <p className="hero-meta-reveal font-display mb-4 text-[11px] font-semibold uppercase tracking-[0.26em] text-[var(--accent-ink)] md:text-xs">
+          + {profile.title} — {profile.main_interest}
+        </p>
+
+        <h1 className="font-display font-medium uppercase leading-[0.86] tracking-[-0.048em] text-[var(--text-primary)]">
+          <span className="mask-line block">
+            <span className="hero-line-inner block text-[clamp(3.6rem,13vw,12.2rem)]">
+              {firstName}
             </span>
-          ))}
+          </span>
+          {lastName ? (
+            <span className="mask-line block">
+              <span className="hero-line-inner block text-[clamp(3.6rem,13vw,12.2rem)] text-stroke md:pl-[10vw]">
+                {lastName}
+                <span className="text-[var(--accent)]" style={{ WebkitTextStroke: "0px" }}>
+                  .
+                </span>
+              </span>
+            </span>
+          ) : null}
+        </h1>
+
+        {/* Mobile sculptural visual card */}
+        <div className="hero-sculpture-frame relative mt-6 aspect-[16/9] w-full overflow-hidden border border-[var(--border-subtle)] lg:hidden">
+          <Image
+            src={profile.avatar_url || "/images/hero-sculpture.jpg"}
+            alt="Sculptural obsidian and titanium monolith representing Beyond the Code"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+        </div>
+
+        {/* Supporting editorial statement & CTAs */}
+        <div className="hero-meta-reveal mt-8 grid grid-cols-1 items-end gap-8 lg:mt-10 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <p className="font-editorial text-lg font-normal leading-snug text-[var(--text-primary)] md:text-2xl">
+              {profile.hero_tagline}
+            </p>
+            <p className="mt-2.5 max-w-lg text-sm leading-relaxed text-[var(--text-secondary)]">
+              {profile.hero_intro}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-4 lg:col-span-6 lg:justify-end">
+            <MagneticButton href="/#projects" variant="primary">
+              <span>{settings.primary_cta_label}</span>
+              <ArrowDownRight className="h-4 w-4" />
+            </MagneticButton>
+            <MagneticButton href="/#contact" variant="secondary">
+              <span>{settings.secondary_cta_label}</span>
+              <ArrowRight className="h-4 w-4" />
+            </MagneticButton>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Scroll Cue */}
+      <div className="relative z-10 mx-auto w-full max-w-[1600px] px-5 md:px-10 lg:px-14">
+        <div className="hero-meta-reveal flex items-center justify-between border-t border-[var(--border-subtle)] pt-4 text-[10px] font-medium uppercase tracking-[0.22em] text-[var(--text-muted)]">
+          <span>Faculty of Computers &amp; Information — Minia Univ.</span>
+          <a
+            href="#about"
+            className="group inline-flex items-center gap-2 text-[var(--text-primary)] transition-colors hover:text-[var(--accent-ink)]"
+          >
+            <span>Scroll to explore</span>
+            <ArrowDown className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-y-1" />
+          </a>
         </div>
       </div>
     </section>
